@@ -4,16 +4,16 @@
 - UserStreamに接続したいデバイスで`userstream.twitter.com`をTweetstormのIPアドレスに向けること
 
 ## 1. config.jsonの作成  
-https://github.com/SlashNephy/Tweetstorm/wiki/Configuration-%5Bja%5D を参考にして `config.json` を作成します。
+[Configuration [ja]](https://github.com/SlashNephy/Tweetstorm/wiki/Configuration-%5Bja%5D) を参考にして `config.json` を作成します。
 
 ## 2. 自己署名証明書の作成  
-https://github.com/SlashNephy/Tweetstorm/wiki/Self-Signed-Certificate-%5Bja%5D を参考にして `userstream.crt`, `userstream.key` を作成します。  
+[Self Signed Certificate [ja]](https://github.com/SlashNephy/Tweetstorm/wiki/Self-Signed-Certificate-%5Bja%5D) を参考にして `userstream.crt`, `userstream.key` を作成します。  
 
 ## 3. nginxのセットアップ  
-https://github.com/SlashNephy/Tweetstorm/wiki/nginx-Setup-%5Bja%5D
+[nginx Setup [ja]](https://github.com/SlashNephy/Tweetstorm/wiki/nginx-Setup-%5Bja%5D)
 
 ## 4. ホストの書き換え
-https://github.com/SlashNephy/Tweetstorm/wiki/Host-Mapping-%5Bja%5D
+[Host Mapping [ja]](https://github.com/SlashNephy/Tweetstorm/wiki/Host-Mapping-%5Bja%5D)
 
 ## 5. Tweetstormの起動    
 ```bash
