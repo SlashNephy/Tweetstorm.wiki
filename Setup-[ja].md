@@ -5,13 +5,13 @@
 - nginx (Apacheでも動くと思います)
 - 接続したいクライアントで`userstream.twitter.com`を以下で設定するIPアドレスに向けることができること
 
-1. config.jsonの作成  
+## 1. config.jsonの作成  
 [こちら](https://github.com/SlashNephy/Tweetstorm/wiki/Configuration-%5Bja%5D)を参考にして `config.json` を作成します。
 
-2. 自己署名証明書の作成  
+## 2. 自己署名証明書の作成  
 [こちら](https://github.com/SlashNephy/Tweetstorm/wiki/Self-Signed-Certificate-%5Bja%5D)を参考にして `userstream.crt`, `userstream.key` を作成します。  
 
-3. nginxの設定ファイルを作成し, nginxを起動します。  
+## 3. nginxの設定ファイルを作成し, nginxを起動します。  
 nginx.conf
 ```nginx
 http {
@@ -43,7 +43,7 @@ cd C:\nginx
 start nginx
 ```
 
-4. 起動！    
+## 4. 起動！    
 ```bash
 $ cd Tweetstorm
 $ java -jar tweetstorm_main.jar
