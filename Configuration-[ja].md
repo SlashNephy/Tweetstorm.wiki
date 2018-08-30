@@ -3,6 +3,7 @@
     "host": "127.0.0.1",
     "port": 8080,
     "log_level": "info",
+    "threads_per_account": null,
     "skip_auth": false,
     "accounts": [
         {
@@ -34,6 +35,7 @@
 |host|サーバを起動するホスト|No|127.0.0.1|
 |port|サーバを起動するポート番号|No|8080|
 |log_level|ログレベル(※1)|No|info|
+|threads_per_account|アカウントごとに使用するスレッド数|No|null|
 |skip_auth|UserStreamに接続する際, ユーザIDが一致していれば認証完了とみなします(※2)|No|`false`|
 |accounts|アカウント定義の配列|Yes|-|
 
