@@ -9,36 +9,7 @@
 [こちら](https://github.com/SlashNephy/Tweetstorm/wiki/Configuration-%5Bja%5D)を参考にして `config.json` を作成します。
 
 2. 自己署名証明書の作成  
-SANを使ってサブジェクト代替名に少なくとも`userstream.twitter.com`が入っていればOK。OSに証明書(`userstream.crt`)をインストール後信頼します。  
-サードパーティクライアントでエンドポイントを上書きして使用する際には 自己署名証明書が必要ですが, APIを自分で叩く際には不要です。Krileから使うなら必要です。  
-Javaアプリケーションで使用する場合, 自己署名証明書の信頼について[こちら](https://qiita.com/nenokido2000/items/b36b6e5f0854d7d63ba6)に詳しい説明があります。
-
-ssl.cnf
-```
-[v3_ca]
-subjectAltName=@alt_names
-basicConstraints=critical, CA:true
-keyUsage=cRLSign, keyCertSign
-subjectKeyIdentifier=hash
-
-[v3_server]
-subjectAltName=@alt_names
-basicConstraints=CA:false
-keyUsage=digitalSignature, keyEncipherment
-
-[alt_names]
-DNS.1=userstream.twitter.com
-```
-
-```bash
-openssl genrsa -out ca.key 4096
-openssl req -new -key ca.key -subj "/C=US/ST=California/L=San Francisco/O=Twitter, Inc./OU=Twitter Security/CN=Twitter, Inc. CA" > ca.csr
-openssl x509 -req -days 3650 -sha256 -signkey ca.key -extensions v3_ca -extfile ssl.cnf < ca.csr > ca.crt
-
-openssl genrsa -out userstream.key 4096
-openssl req -new -key userstream.key -subj "/C=US/ST=California/L=San Francisco/O=Twitter, Inc./OU=Twitter Security/CN=Twitter, Inc." > userstream.csr
-openssl x509 -req -days 3650 -sha256 -CA ca.crt -CAkey ca.key -CAcreateserial -signkey userstream.key -extensions v3_server -extfile ssl.cnf < userstream.csr > userstream.crt
-```
+[こちら](https://github.com/SlashNephy/Tweetstorm/wiki/Self-Signed-Certificate-%5Bja%5D)を参考にして `userstream.crt`, `userstream.key` を作成します。  
 
 3. nginxの設定ファイルを作成し, nginxを起動します。  
 nginx.conf
