@@ -37,4 +37,12 @@ openssl x509 -req -days 3650 -sha256 -CA ca.crt -CAkey ca.key -CAcreateserial -s
 ```
 
 ## 4. 作成した自己署名証明書をインストール/信頼
-Tweetstormに接続するOSに証明書(上の例では`userstream.crt`)をインストール/信頼します。
+Tweetstormに接続するOSに証明書(上の例では`userstream.crt`)をインストール/信頼します。  
+### Windows
+`userstream.crt`をダブルクリックし, ルート証明書としてインストールします。
+### macOS
+キーチェーンアクセスに追加された`userstream.crt`のプロパティから信頼します。
+### iOS
+Safariから`userstream.crt`を開き, プロファイルのインストールを行います。その後, 設定→一般→情報→証明書信頼設定に進み, 証明書にチェックを付けます。
+### Java アプリケーション
+Android以外でJavaアプリケーションでTweetstormに接続する場合, 自己署名証明書の信頼について[こちら](https://qiita.com/nenokido2000/items/b36b6e5f0854d7d63ba6)に詳しい説明があります。
