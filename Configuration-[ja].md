@@ -4,7 +4,6 @@ config.json
     "host": "127.0.0.1",
     "port": 8080,
     "log_level": "info",
-    "threads_per_account": null,
     "skip_auth": false,
     "accounts": [
         {
@@ -15,15 +14,7 @@ config.json
             "at": "ACCESS_TOKEN",
             "ats": "ACCESS_TOKEN_SECRET",
             "token": "YOUR_SECRET",
-            "list_id": 200000000000,
-            "sync_list_following": false,
-            "sync_list_include_self": true,
-            "mark_via": false,
-            "mark_vote": false,
-            "list_timeline_refresh_sec": 3,
-            "home_timeline_refresh_sec": 90,
-            "user_timeline_refresh_sec": 3,
-            "mention_timeline_refresh_sec": 45
+            "list_id": 200000000000
         }
     ]
 }
@@ -55,6 +46,8 @@ config.json
 |ats|Access Token Secret (※4)|Yes|-|
 |token|Account-Token (※5)|No|null|
 |list_id|タイムラインとみなすリストの数値ID (※6)|No|null|
+|enable_direct_message|ストリーミングでDMを流すかどうか|No|`true`|
+|enable_friends|ストリーミング開始時にフレンドIDを流すかどうか|No|`true`|
 |sync_list_following|リストにフォローユーザを同期するかどうか (※7)|No|`false`|
 |sync_list_include_self|リストに自分も追加するかどうか (※7)|No|`true`|
 |mark_via|UserStreamで配信するツイートのviaに`[Tweetstorm]`と付け加えるかどうか|No|`false`|
@@ -63,6 +56,7 @@ config.json
 |home_timeline_refresh_sec|Homeタイムラインの取得間隔(秒)|No|90|
 |user_timeline_refresh_sec|Userタイムラインの取得間隔(秒)|No|3|
 |mention_timeline_refresh_sec|Mentionタイムラインの取得間隔(秒)|No|45|
+|direct_message_refresh_sec|DMの取得間隔(秒)|No|90|
 
 (※3) = ログで表示される名前なので何でも構わないです。Screen Nameと必ずしも一致する必要はありません。  
 (※4) = DNSオーバライド等をする際 `ck`, `cs`, `at`, `ats`の資格情報は UserStreamを流したいクライアント内で使用する資格情報が必要です。つまりKrileで使うならKrileで使っている`ck`, `cs`, `at`, `ats`が必要です。ただし, 上述の通り`skip_auth`オプションを追加することで同一アカウントの資格情報であれば接続可能になります。  
