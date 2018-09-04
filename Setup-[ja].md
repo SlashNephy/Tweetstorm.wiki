@@ -18,6 +18,6 @@
 ## 5. Tweetstormの起動    
 ```bash
 $ cd Tweetstorm
-$ java -jar tweetstorm.jar
+$ java -jar tweetstorm-full.jar
 $ # or ./gradlew run
 ```
