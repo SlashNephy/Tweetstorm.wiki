@@ -1,8 +1,16 @@
-## 1. 設定ファイルの作成
+## 1. 設定ファイルの編集
 nginx.conf
 ```nginx
 http {
+    keepalive_timeout 10;  # 短すぎない程度に長くします
+    client_header_timeout 10;
+    client_body_timeout 10;
+    reset_timedout_connection on;
+    send_timeout 10;
+
     proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_buffering off;
+    proxy_cache off;
 
     server {
         listen 443 ssl;
