@@ -7,8 +7,6 @@ config.json
     "skip_auth": false,
     "accounts": [
         {
-            "sn": "",
-            "id": 1000000000000000,
             "ck": "CONSUMER_KEY",
             "cs": "CONSUMER_SECRET",
             "at": "ACCESS_TOKEN",
@@ -38,22 +36,20 @@ config.json
 
 | 型 | キー | 説明 | 必須? | デフォルト値 |
 |:--:|:--|:--|:--:|:--:|
-|String|sn|アカウントのScreen Name (※3)|Yes|-|
-|Long|id|アカウントの数値ID|Yes|-|
-|String|ck|Consumer Key (※4)|Yes|-|
-|String|cs|Consumer Secret (※4)|Yes|-|
-|String|at|Access Token (※4)|Yes|-|
-|String|ats|Access Token Secret (※4)|Yes|-|
-|String?|token|Account-Token (※5)|No|null|
-|Long?|list_id|タイムラインとみなすリストの数値ID (※6)|No|null|
+|String|ck|Consumer Key (※3)|Yes|-|
+|String|cs|Consumer Secret (※3)|Yes|-|
+|String|at|Access Token (※3)|Yes|-|
+|String|ats|Access Token Secret (※3)|Yes|-|
+|String?|token|Account-Token (※4)|No|null|
+|Long?|list_id|タイムラインとみなすリストの数値ID (※5)|No|null|
 |Boolean?|enable_direct_message|ストリーミングでDMを流すかどうか|No|`true`|
 |Boolean?|enable_friends|ストリーミング開始時にフレンドIDを流すかどうか|No|`true`|
-|Boolean?|enable_activity|ストリーミングでアクティビティを流すかどうか (※7)|No|`false`|
+|Boolean?|enable_activity|ストリーミングでアクティビティを流すかどうか (※6)|No|`false`|
 |Boolean?|enable_sample_stream|ストリーミングでSampleStreamを流すかどうか|No|`false`|
-|Boolean?|sync_list_following|リストにフォローユーザを同期するかどうか (※8)|No|`false`|
-|Boolean?|sync_list_include_self|リストに自分も追加するかどうか (※8)|No|`true`|
-|String?|t4i_at|Twitter for iPhoneのAccess Token (※7)|No|null|
-|String?|t4i_ats|Twitter for iPhoneのAccess Token Secret (※7)|No|null|
+|Boolean?|sync_list_following|リストにフォローユーザを同期するかどうか (※7)|No|`false`|
+|Boolean?|sync_list_include_self|リストに自分も追加するかどうか (※7)|No|`true`|
+|String?|t4i_at|Twitter for iPhoneのAccess Token (※6)|No|null|
+|String?|t4i_ats|Twitter for iPhoneのAccess Token Secret (※6)|No|null|
 |List\<String\>|filter_stream_tracks|FilterStreamで取得したい検索ワード配列|No|[]|
 |List\<Long\>|filter_stream_follows|FilterStreamで取得したいユーザID配列|No|[]|
 |Boolean?|mark_via|UserStreamで配信するツイートのviaに`[Tweetstorm]`と付け加えるかどうか|No|`false`|
@@ -65,9 +61,8 @@ config.json
 |Int?|direct_message_refresh_sec|DMの取得間隔(秒)|No|90|
 |Int?|activity_refresh_sec|アクティビティの取得間隔(秒)|No|10|
 
-(※3) = ログで表示される名前なので何でも構わないです。Screen Nameと必ずしも一致する必要はありません。  
-(※4) = DNSオーバライド等をする際 `ck`, `cs`, `at`, `ats`の資格情報は UserStreamを流したいクライアント内で使用する資格情報が必要です。つまりKrileで使うならKrileで使っている`ck`, `cs`, `at`, `ats`が必要です。ただし, 上述の通り`skip_auth`オプションを追加することで同一アカウントの資格情報であれば接続可能になります。  
-(※5) = Account-Token認証で使用するトークンを指定します。skip_authが無効で 認証情報が一致しなかった場合トークンの入力を求められます。トークンはアカウントごとに指定します。`token`がnullの場合そのような状況でストリーミングすることはできません。    
-(※6) = 指定されない場合はHomeタイムライン(15回/15分)を取得します。ただし更新頻度はかなり低いためおすすめできません。フォローしているユーザをリストに入れておき, そのリストを利用することをおすすめします。   
-(※7) = アクティビティを有効化するには `Twitter for iPhone`のアクセストークンが必要です。https://nephy.jp/pin 等で取得して`t4i_at`, `t4i_ats`に値を設定します。   
-(※8) = リストIDが指定されている場合, 有効にするとフォローユーザをリストに同期します。また `sync_list_include_self` オプションを有効にすることでリストに自分も追加するようになります。(非公開アカウントでは追加できません)
+(※3) = DNSオーバライド等をする際 `ck`, `cs`, `at`, `ats`の資格情報は UserStreamを流したいクライアント内で使用する資格情報が必要です。つまりKrileで使うならKrileで使っている`ck`, `cs`, `at`, `ats`が必要です。ただし, 上述の通り`skip_auth`オプションを追加することで同一アカウントの資格情報であれば接続可能になります。  
+(※4) = Account-Token認証で使用するトークンを指定します。skip_authが無効で 認証情報が一致しなかった場合トークンの入力を求められます。トークンはアカウントごとに指定します。`token`がnullの場合そのような状況でストリーミングすることはできません。    
+(※5) = 指定されない場合はHomeタイムライン(15回/15分)を取得します。ただし更新頻度はかなり低いためおすすめできません。フォローしているユーザをリストに入れておき, そのリストを利用することをおすすめします。   
+(※6) = アクティビティを有効化するには `Twitter for iPhone`のアクセストークンが必要です。https://nephy.jp/pin 等で取得して`t4i_at`, `t4i_ats`に値を設定します。   
+(※7) = リストIDが指定されている場合, 有効にするとフォローユーザをリストに同期します。また `sync_list_include_self` オプションを有効にすることでリストに自分も追加するようになります。(非公開アカウントでは追加できません)
