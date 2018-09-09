@@ -19,8 +19,8 @@ http {
         listen 443 ssl;
         server_name userstream.twitter.com;
 
-        ssl_certificate /Users/nephy/Desktop/samekan.crt;  # 自己署名証明書
-        ssl_certificate_key /Users/nephy/Desktop/samekan.key;  # 秘密鍵
+        ssl_certificate /path/to/server.pem;  # 自己署名証明書
+        ssl_certificate_key /path/to/server-key.pem;  # 秘密鍵
 
         gzip off;
 
