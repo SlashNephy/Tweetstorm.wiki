@@ -1,29 +1,38 @@
 ## 1. 設定ファイルの編集
 nginx.conf
 ```nginx
-http {
-    keepalive_timeout 10;  # 短すぎない程度に長くします
-    client_header_timeout 10;
-    client_body_timeout 10;
-    reset_timedout_connection on;
-    send_timeout 10;
+worker_processes auto;
 
-    proxy_set_header X-Forwarded-For $remote_addr;
-    proxy_buffering off;
-    proxy_cache off;
+events {
+    worker_connections 1024;
+}
+
+http {
+    # 各種タイムアウト値, クライアントに合わせて短すぎない程度に長くします
+    keepalive_timeout 15;
+    send_timeout 15;
+    client_header_timeout 15;
+    client_body_timeout 15;
+    reset_timedout_connection on;
 
     server {
         listen 443 ssl;
         server_name userstream.twitter.com;
 
-        ssl_certificate /path/to/server.pem;  # 自己署名証明書
-        ssl_certificate_key /path/to/server-key.pem;  # 秘密鍵
+        ssl_certificate /Users/nephy/Desktop/samekan.crt;  # 自己署名証明書
+        ssl_certificate_key /Users/nephy/Desktop/samekan.key;  # 秘密鍵
+
+        gzip off;
 
         location / {
-            proxy_pass http://<host>:<port>;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            proxy_buffering off;
+            proxy_cache off;
+            proxy_pass http://127.0.0.1:8080;
         }
     }
 }
+
 ```
 
 ## 2. nginxの設定ファイルテスト/起動
