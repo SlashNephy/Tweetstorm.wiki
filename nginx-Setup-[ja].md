@@ -28,7 +28,7 @@ http {
             proxy_set_header X-Forwarded-For $remote_addr;
             proxy_buffering off;
             proxy_cache off;
-            proxy_pass http://127.0.0.1:8080;
+            proxy_pass http://<Tweetstorm host>:<Tweetstorm port>;
         }
     }
 }
@@ -36,14 +36,7 @@ http {
 ```
 
 ## 2. nginxの設定ファイルテスト/起動
-- Linux / macOS  
 ```bash
-$ sudo nginx -t
-$ sudo systemctl start nginx
-```
-
-- Windows
-```bat
-cd C:\nginx
-start nginx
+$ nginx -t
+$ nginx
 ```
