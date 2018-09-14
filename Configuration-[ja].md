@@ -1,4 +1,4 @@
-設定値はすべて最新のリリースに基づいています。旧版のサポートはしません。
+設定値はすべて最新のリリース [![GitHub release](https://img.shields.io/github/release/SlashNephy/Tweetstorm.svg)](https://github.com/SlashNephy/Tweetstorm/releases) に基づいています。旧版のサポートはしません。
 
 config.json
 ```yml
