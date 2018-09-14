@@ -1,9 +1,10 @@
+設定値はすべて最新のリリースに基づいています。旧版のサポートはしません。
+
 config.json
 ```yml
 {
     "host": "127.0.0.1",
     "port": 8080,
-    "log_level": "info",
     "skip_auth": false,
     "accounts": [
         {
@@ -25,7 +26,8 @@ config.json
 |String?|host|サーバを起動するホスト|No|127.0.0.1|
 |Int?|port|サーバを起動するポート番号|No|8080|
 |String?|log_level|ログレベル(※1)|No|info|
-|Int?|threads_per_account|アカウントごとに使用するスレッド数|No|null|
+|Int?|max_connections|受け付ける最大の同時接続数|No|`accounts.size * 2`|
+|Int?|common_pool_parallelism|CommonPoolで使用する並列数|No|null|
 |Boolean?|skip_auth|UserStreamに接続する際, ユーザIDが一致していれば認証完了とみなします(※2)|No|`false`|
 |List\<Account\>|accounts|アカウント定義の配列|Yes|-|
 
@@ -52,14 +54,12 @@ config.json
 |String?|t4i_ats|Twitter for iPhoneのAccess Token Secret (※6)|No|null|
 |List\<String\>|filter_stream_tracks|FilterStreamで取得したい検索ワード配列|No|[]|
 |List\<Long\>|filter_stream_follows|FilterStreamで取得したいユーザID配列|No|[]|
-|Boolean?|mark_via|UserStreamで配信するツイートのviaに`[Tweetstorm]`と付け加えるかどうか|No|`false`|
-|Boolean?|mark_vote|UserStreamで配信するツイートが投票であれば投票の情報を付け加えるかどうか (公式キーでのみ動作)|No|`false`|
-|Int?|list_timeline_refresh_sec|Listタイムラインの取得間隔(秒)|No|3|
-|Int?|home_timeline_refresh_sec|Homeタイムラインの取得間隔(秒)|No|90|
-|Int?|user_timeline_refresh_sec|Userタイムラインの取得間隔(秒)|No|3|
-|Int?|mention_timeline_refresh_sec|Mentionタイムラインの取得間隔(秒)|No|45|
-|Int?|direct_message_refresh_sec|DMの取得間隔(秒)|No|90|
-|Int?|activity_refresh_sec|アクティビティの取得間隔(秒)|No|10|
+|Int?|list_timeline_refresh|Listタイムラインの取得間隔(ミリ秒)|No|1500|
+|Int?|home_timeline_refresh|Homeタイムラインの取得間隔(ミリ秒)|No|7500|
+|Int?|user_timeline_refresh|Userタイムラインの取得間隔(ミリ秒)|No|1500|
+|Int?|mention_timeline_refresh|Mentionタイムラインの取得間隔(ミリ秒)|No|3000|
+|Int?|direct_message_refresh|DMの取得間隔(ミリ秒)|No|7500|
+|Int?|activity_refresh|アクティビティの取得間隔(ミリ秒)|No|8000|
 
 (※3) = DNSオーバライド等をする際 `ck`, `cs`, `at`, `ats`の資格情報は UserStreamを流したいクライアント内で使用する資格情報が必要です。つまりKrileで使うならKrileで使っている`ck`, `cs`, `at`, `ats`が必要です。ただし, 上述の通り`skip_auth`オプションを追加することで同一アカウントの資格情報であれば接続可能になります。  
 (※4) = Account-Token認証で使用するトークンを指定します。skip_authが無効で 認証情報が一致しなかった場合トークンの入力を求められます。トークンはアカウントごとに指定します。`token`がnullの場合そのような状況でストリーミングすることはできません。    
