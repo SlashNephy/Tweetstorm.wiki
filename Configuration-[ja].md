@@ -27,7 +27,7 @@ config.json
 |Int?|port|サーバを起動するポート番号|No|8080|
 |String?|log_level|ログレベル(※1)|No|info|
 |Int?|max_connections|受け付ける最大の同時接続数|No|`accounts.size * 2`|
-|Int?|common_pool_parallelism|CommonPoolで使用する並列数|No|null|
+|Int|parallelism |Tweetstormの並列処理数|No|maxOf(1, Runtime.getRuntime().availableProcessors() / 2)|
 |Boolean?|skip_auth|UserStreamに接続する際, ユーザIDが一致していれば認証完了とみなします(※2)|No|`false`|
 |List\<Account\>|accounts|アカウント定義の配列|Yes|-|
 
