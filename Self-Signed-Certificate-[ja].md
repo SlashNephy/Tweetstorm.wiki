@@ -88,4 +88,8 @@ Tweetstormに接続するOSに証明書(上の例では`cert-bundle.crt`)をイ�
 ### iOS
 Safari等から`cert-bundle.crt`を開き, プロファイルのインストールを行います。その後, 設定→一般→情報→証明書信頼設定に進み, 証明書にチェックを付けます。
 ### Java アプリケーション
+```bash
+sudo keytool -import -trustcacerts -file /path/to/cert-bundle.crt -keystore /etc/ssl/certs/java/cacerts -alias ca
+```
+
 Android以外でJavaアプリケーションでTweetstormに接続する場合, 自己署名証明書の信頼について[こちら](https://qiita.com/nenokido2000/items/b36b6e5f0854d7d63ba6)に詳しい説明があります。
